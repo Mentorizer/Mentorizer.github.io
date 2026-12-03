@@ -1,1 +1,121 @@
-<!DOCTYPE html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>eportfolio</title><link href=/static/css/app.419e6d48289fe0e44a1b3bc29f4641cb.css rel=stylesheet></head><body><div id=app></div><script type=text/javascript src=/static/js/manifest.2ae2e69a05c33dfc65f8.js></script><script type=text/javascript src=/static/js/vendor.c0878b4b1bc21a544ded.js></script><script type=text/javascript src=/static/js/app.11297e5ca580ffb119a2.js></script></body></html>
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b27">
+  <meta name="description" content="Artur Walemo — engenheiro de software em Moçambique. APIs, plataformas web e integrações com Laravel, Vue, PostgreSQL e infraestrutura.">
+  <title>Artur Walemo | Engenharia de software</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101b27; --panel:#172636; --line:#2b4352; --text:#edf4f1; --muted:#aac0c3; --accent:#80e4c3; --gold:#f4c98b; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    a:hover { color:var(--accent); }
+    a:focus-visible { outline:3px solid var(--gold); outline-offset:4px; border-radius:3px; }
+    .skip { position:absolute; top:-80px; left:16px; z-index:10; padding:8px 14px; background:var(--accent); color:var(--bg); }
+    .skip:focus { top:12px; }
+    .wrap { width:min(1120px,calc(100% - 40px)); margin-inline:auto; }
+    .topbar { border-bottom:1px solid var(--line); }
+    .nav { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:inline-flex; align-items:center; gap:12px; font-size:1.04rem; font-weight:750; letter-spacing:-.02em; }
+    .brand-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; color:var(--bg); background:var(--accent); font-size:.9rem; font-weight:850; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:12px 28px; font-size:.9rem; color:var(--muted); }
+    .hero { position:relative; overflow:hidden; padding:112px 0 96px; border-bottom:1px solid var(--line); }
+    .hero:before { content:""; position:absolute; width:540px; height:540px; right:-160px; top:-150px; border-radius:50%; background:radial-gradient(circle,rgba(96,191,169,.17),transparent 67%); pointer-events:none; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; font-size:.79rem; font-weight:760; letter-spacing:.16em; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:900px; margin:20px 0 24px; font-size:clamp(2.7rem,6.5vw,5.75rem); line-height:1.08; letter-spacing:-.055em; }
+    h1 em { color:var(--accent); font-style:normal; }
+    .lead { max-width:700px; color:var(--muted); font-size:clamp(1.08rem,2vw,1.28rem); line-height:1.65; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:36px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:11px 19px; border:1px solid var(--line); border-radius:8px; font-weight:700; transition:transform .15s,background .15s; }
+    .button:hover { transform:translateY(-2px); }
+    .button.primary { background:var(--accent); color:var(--bg); border-color:var(--accent); }
+    .button.primary:hover { background:#adf3da; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:52px; color:var(--muted); font-size:.9rem; }
+    .meta span:before { content:"•"; color:var(--accent); margin-right:9px; }
+    section { padding:84px 0; }
+    .section-heading { max-width:760px; margin-bottom:34px; }
+    h2 { margin:12px 0 15px; font-size:clamp(2rem,4vw,3.1rem); line-height:1.16; letter-spacing:-.04em; }
+    .section-heading p { color:var(--muted); font-size:1.06rem; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .card { padding:28px; border:1px solid var(--line); border-radius:13px; background:var(--panel); }
+    .card .number { color:var(--gold); font-size:.82rem; font-weight:780; letter-spacing:.12em; }
+    h3 { margin:22px 0 12px; font-size:1.35rem; line-height:1.3; letter-spacing:-.025em; }
+    .card p { color:var(--muted); margin:0; }
+    .work { background:#132231; border-block:1px solid var(--line); }
+    .project { display:flex; flex-direction:column; }
+    .project .tag { align-self:flex-start; padding:4px 10px; border-radius:100px; background:#24453f; color:var(--accent); font-size:.75rem; font-weight:750; }
+    .project h3 { margin-top:25px; }
+    .project .stack { margin-top:auto; padding-top:28px; color:var(--gold); font-size:.83rem; font-weight:650; }
+    .skills { display:flex; flex-wrap:wrap; gap:10px; }
+    .skills span { padding:8px 13px; border:1px solid var(--line); border-radius:7px; background:var(--panel); color:#dce9e6; font-size:.91rem; }
+    .contact { padding:72px 0; background:linear-gradient(135deg,#1d3a3c,#172636); border-block:1px solid var(--line); }
+    .contact-inner { display:flex; justify-content:space-between; align-items:center; gap:32px; }
+    .contact h2 { max-width:680px; }
+    .contact p { color:var(--muted); margin-bottom:0; }
+    footer { padding:27px 0; color:var(--muted); font-size:.85rem; }
+    .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media(max-width:760px) {
+      .nav { align-items:flex-start; flex-direction:column; padding:18px 0; gap:15px; }
+      .nav-links { gap:10px 18px; }
+      .hero { padding:76px 0 70px; }
+      section { padding:64px 0; }
+      .grid { grid-template-columns:1fr; }
+      .contact-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Artur Walemo, início"><span class="brand-mark" aria-hidden="true">AW</span> Artur Walemo</a>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a><a href="#trabalho">Trabalho</a><a href="#competencias">Competências</a><a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="hero" id="inicio">
+      <div class="wrap">
+        <div class="eyebrow">Engenharia de software · Moçambique</div>
+        <h1>Transformo processos complexos em <em>software claro e útil.</em></h1>
+        <p class="lead">Sou Artur Walemo, desenvolvedor full stack com foco em backend, plataformas web e integrações. Trabalho desde 2019 na construção de sistemas que precisam ser confiáveis, simples de usar e fáceis de evoluir.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:ajwalemo@gmail.com?subject=Vamos%20conversar%20sobre%20um%20projeto">Vamos conversar <span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="button" href="https://github.com/Mentorizer" rel="me">Ver GitHub <span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
+        <div class="meta"><span>APIs e integrações</span><span>Aplicações web e mobile</span><span>Remoto e projetos</span></div>
+      </div>
+    </div>
+    <section id="sobre" class="wrap" aria-labelledby="sobre-titulo">
+      <div class="section-heading"><div class="eyebrow">O que faço</div><h2 id="sobre-titulo">Da ideia à operação.</h2><p>Ajudo a definir o problema, desenhar a solução e entregar sistemas prontos para o uso diário. Gosto de código bem estruturado, interfaces práticas e decisões técnicas que continuem a fazer sentido depois do lançamento.</p></div>
+      <div class="grid">
+        <article class="card"><span class="number">01 / BACKEND</span><h3>APIs e arquitetura</h3><p>Serviços em Laravel e PostgreSQL, autenticação, regras de negócio, documentação e testes automatizados.</p></article>
+        <article class="card"><span class="number">02 / PRODUTO</span><h3>Experiências completas</h3><p>Interfaces com Vue e TypeScript, painéis de gestão, aplicações progressivas e fluxos adaptados ao trabalho real.</p></article>
+        <article class="card"><span class="number">03 / OPERAÇÃO</span><h3>Integrações e entrega</h3><p>Pagamentos, conectividade entre sistemas, CI/CD, observabilidade e suporte à evolução em produção.</p></article>
+      </div>
+    </section>
+    <section class="work" id="trabalho" aria-labelledby="trabalho-titulo">
+      <div class="wrap">
+        <div class="section-heading"><div class="eyebrow">Áreas de trabalho</div><h2 id="trabalho-titulo">Problemas reais, soluções práticas.</h2><p>Uma amostra das áreas em que tenho trabalhado. Alguns sistemas pertencem a clientes e, por isso, são apresentados sem dados internos.</p></div>
+        <div class="grid">
+          <article class="card project"><span class="tag">Ferramenta de desenvolvimento</span><h3>DevHub Linux</h3><p>Gestão do ambiente local de desenvolvimento, com deteção de projetos, domínios de teste, publicação local e diagnóstico de serviços.</p><div class="stack">Python · Linux · Nginx</div></article>
+          <article class="card project"><span class="tag">Integrações de pagamento</span><h3>Gateway de pagamentos</h3><p>Desenho de uma plataforma central para integrar M-Pesa e eMola, com API consistente, idempotência e rastreabilidade das transações.</p><div class="stack">Laravel · PostgreSQL · APIs</div></article>
+          <article class="card project"><span class="tag">Operações e logística</span><h3>Plataformas de gestão</h3><p>Fluxos de remessas, rastreio, preços e relatórios, com atenção à organização dos dados e à experiência de clientes e equipas.</p><div class="stack">Laravel · Vue · PostgreSQL</div></article>
+        </div>
+      </div>
+    </section>
+    <section id="competencias" class="wrap" aria-labelledby="competencias-titulo">
+      <div class="section-heading"><div class="eyebrow">Ferramentas</div><h2 id="competencias-titulo">Tecnologia ao serviço do produto.</h2><p>Escolho as ferramentas em função das necessidades do sistema e da equipa.</p></div>
+      <div class="skills" aria-label="Tecnologias e práticas"><span>Laravel</span><span>PHP</span><span>Vue 3</span><span>TypeScript</span><span>PostgreSQL</span><span>React Native</span><span>REST APIs</span><span>OpenAPI</span><span>Docker</span><span>GitHub Actions</span><span>Linux</span><span>Testes automatizados</span></div>
+    </section>
+    <section class="contact" id="contacto" aria-labelledby="contacto-titulo"><div class="wrap contact-inner"><div><div class="eyebrow">Vamos colaborar</div><h2 id="contacto-titulo">Tens um produto para construir ou melhorar?</h2><p>Disponível para conversar sobre projetos e oportunidades de trabalho remoto.</p></div><a class="button primary" href="mailto:ajwalemo@gmail.com?subject=Oportunidade%20de%20colabora%C3%A7%C3%A3o">Enviar email <span aria-hidden="true">&nbsp;↗</span></a></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 2026 Artur Walemo · Feito com atenção aos detalhes.</span><a href="https://github.com/Mentorizer" rel="me">GitHub ↗</a></div></footer>
+</body>
+</html>
